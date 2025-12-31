@@ -1,0 +1,86 @@
+spring:
+  datasource:
+    type: com.alibaba.druid.pool.DruidDataSource
+    druid:
+      # MySQL数据源
+      mysql:
+        url: jdbc:mysql://rm-2zeg6o7n8b96747d06o.mysql.rds.aliyuncs.com:3306/lanlan_redis_manager?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai
+        username: guanzhixin
+        password: Gzx123+-
+        driver-class-name: com.mysql.cj.jdbc.Driver
+      # Oracle数据源（已禁用）
+#      oracle:
+#        url: jdbc:oracle:thin:@localhost:1521:orcl
+#        username: redis_manager
+#        password: redis_manager
+#        driver-class-name: oracle.jdbc.OracleDriver
+      # 人大金仓数据源（已禁用）
+#      kingbase:
+#        url: jdbc:kingbase8://localhost:54321/redis_manager
+#        username: redis_manager
+#        password: redis_manager
+#        driver-class-name: com.kingbase8.Driver
+      # 连接池配置
+      initial-size: 5
+      min-idle: 5
+      max-active: 20
+      max-wait: 60000
+      time-between-eviction-runs-millis: 60000
+      min-evictable-idle-time-millis: 300000
+      validation-query: SELECT 1
+      test-while-idle: true
+      test-on-borrow: false
+      test-on-return: false
+      pool-prepared-statements: true
+      max-pool-prepared-statement-per-connection-size: 20
+      filters: stat,wall
+      stat-view-servlet:
+        enabled: true
+        url-pattern: /druid/*
+        login-username: admin
+        login-password: admin
+      web-stat-filter:
+        enabled: true
+        url-pattern: /*
+        exclusions: '*.js,*.gif,*.jpg,*.png,*.css,*.ico,/druid/*'
+
+# JWT配置
+jwt:
+  secret: redis-manager-secret-key-change-in-production
+  expiration: 86400000  # 24小时
+  header: Authorization
+  prefix: Bearer 
+
+# 监控配置
+monitor:
+  collect-interval: 60000  # 采集间隔（毫秒）
+  retention-days: 30       # 数据保留天数
+  enabled: true
+
+# 告警配置
+alert:
+  enabled: true
+  email:
+    enabled: false
+    host: smtp.example.com
+    port: 587
+    username: alert@example.com
+    password: password
+    from: alert@example.com
+  dingtalk:
+    enabled: false
+    webhook: https://oapi.dingtalk.com/robot/send?access_token=xxx
+  wechat:
+    enabled: false
+    webhook: https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=xxx
+
+# 管理端口（用于健康检查等）
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus,metrics
+  metrics:
+    export:
+      prometheus:
+        enabled: true

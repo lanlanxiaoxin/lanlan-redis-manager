@@ -1,0 +1,73 @@
+spring:
+  datasource:
+    type: com.alibaba.druid.pool.DruidDataSource
+    druid:
+      initial-size: 10
+      min-idle: 10
+      max-active: 50
+      max-wait: 60000
+      time-between-eviction-runs-millis: 60000
+      min-evictable-idle-time-millis: 300000
+      validation-query: SELECT 1
+      test-while-idle: true
+      test-on-borrow: false
+      test-on-return: false
+      pool-prepared-statements: true
+      max-pool-prepared-statement-per-connection-size: 20
+      filters: stat,wall
+      stat-view-servlet:
+        enabled: false
+
+# JWT配置
+jwt:
+  secret: ${JWT_SECRET:change-this-secret-in-production}
+  expiration: 86400000
+  header: Authorization
+  prefix: Bearer 
+
+# 监控配置
+monitor:
+  collect-interval: 60000
+  retention-days: 30
+  enabled: true
+
+# 告警配置
+alert:
+  enabled: true
+  email:
+    enabled: ${ALERT_EMAIL_ENABLED:false}
+    host: ${ALERT_EMAIL_HOST:}
+    port: ${ALERT_EMAIL_PORT:587}
+    username: ${ALERT_EMAIL_USERNAME:}
+    password: ${ALERT_EMAIL_PASSWORD:}
+    from: ${ALERT_EMAIL_FROM:}
+  dingtalk:
+    enabled: ${ALERT_DINGTALK_ENABLED:false}
+    webhook: ${ALERT_DINGTALK_WEBHOOK:}
+  wechat:
+    enabled: ${ALERT_WECHAT_ENABLED:false}
+    webhook: ${ALERT_WECHAT_WEBHOOK:}
+
+# 管理端口
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+
+logging:
+  level:
+    root: INFO
+    com.lanlan.redis: INFO
+  file:
+    path: /var/log/redis-manager
+    name: ${logging.file.path}/application.log
+  logback:
+    rollingpolicy:
+      max-file-size: 100MB
+      max-history: 30
+

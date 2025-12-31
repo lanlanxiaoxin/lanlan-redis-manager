@@ -1,0 +1,15 @@
+package com.lanlan.redis.auth.mapper;
+
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import com.lanlan.redis.auth.entity.SysUser;
+import org.apache.ibatis.annotations.Mapper;
+
+/**
+ * 系统用户Mapper
+ *
+ * @author lanlan
+ */
+@Mapper
+public interface SysUserMapper extends BaseMapper<SysUser> {
+}
+

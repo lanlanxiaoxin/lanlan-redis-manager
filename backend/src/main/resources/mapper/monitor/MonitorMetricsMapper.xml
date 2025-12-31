@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.lanlan.redis.monitor.mapper.MonitorMetricsMapper">
+    
+    <select id="selectMetricsInRange" resultType="map">
+        SELECT 
+            metric_name as metricName,
+            metric_value as metricValue,
+            collect_time as collectTime
+        FROM monitor_metrics
+        WHERE instance_id = #{instanceId}
+        <if test="metricType != null">
+            AND metric_type = #{metricType}
+        </if>
+        <if test="metricName != null">
+            AND metric_name = #{metricName}
+        </if>
+        AND collect_time BETWEEN #{startTime} AND #{endTime}
+        ORDER BY collect_time ASC
+    </select>
+    
+    <delete id="deleteExpiredMetrics">
+        DELETE FROM monitor_metrics
+        WHERE collect_time &lt; #{expireTime}
+    </delete>
+    
+</mapper>
+
