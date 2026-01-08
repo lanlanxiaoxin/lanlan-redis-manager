@@ -1,0 +1,80 @@
+version: '3.8'
+
+services:
+  # MySQL数据库
+  mysql:
+    image: mysql:8.0
+    container_name: redis-manager-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root123456
+      MYSQL_DATABASE: redis_manager
+      MYSQL_USER: redis_manager
+      MYSQL_PASSWORD: redis_manager123
+      TZ: Asia/Shanghai
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./docker/init-db/mysql:/docker-entrypoint-initdb.d
+    command: --default-authentication-plugin=mysql_native_password --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    networks:
+      - redis-manager-network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # 后端服务
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: redis-manager-backend
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      SPRING_DATASOURCE_DRUID_MYSQL_URL: jdbc:mysql://mysql:3306/redis_manager?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai
+      SPRING_DATASOURCE_DRUID_MYSQL_USERNAME: redis_manager
+      SPRING_DATASOURCE_DRUID_MYSQL_PASSWORD: redis_manager123
+      JWT_SECRET: redis-manager-production-secret-key-2024
+    ports:
+      - "8080:8080"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - redis-manager-network
+    restart: always
+
+  # 前端服务
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: redis-manager-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    networks:
+      - redis-manager-network
+    restart: always
+
+  # 演示Redis实例
+  redis-demo:
+    image: redis:7-alpine
+    container_name: redis-manager-demo
+    command: redis-server --requirepass demo123456
+    ports:
+      - "6379:6379"
+    networks:
+      - redis-manager-network
+    restart: always
+
+networks:
+  redis-manager-network:
+    driver: bridge
+
+volumes:
+  mysql_data:
+
