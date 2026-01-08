@@ -1,7 +1,7 @@
 package com.lanlan.redis.auth.service;
 
 import com.baomidou.mybatisplus.extension.service.IService;
-import com.lanlan.redis.auth.entity.SysUser;
+import com.lanlan.redis.auth.entity.RedisUser;
 
 import java.util.List;
 
@@ -10,27 +10,27 @@ import java.util.List;
  *
  * @author lanlan
  */
-public interface SysUserService extends IService<SysUser> {
+public interface SysUserService extends IService<RedisUser> {
 
     /**
      * 根据用户名获取用户
      */
-    SysUser getUserByUsername(String username);
+    RedisUser getUserByUsername(String username);
 
     /**
      * 注册用户
      */
-    void register(SysUser user, String datasourceType);
+    void register(RedisUser user, String datasourceType);
 
     /**
      * 创建用户
      */
-    void createUser(SysUser user);
+    void createUser(RedisUser user);
 
     /**
      * 更新用户
      */
-    void updateUser(SysUser user);
+    void updateUser(RedisUser user);
 
     /**
      * 分配角色

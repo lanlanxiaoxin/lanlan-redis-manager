@@ -8,13 +8,13 @@ import lombok.Data;
 import java.io.Serializable;
 
 /**
- * 用户角色关联实体
+ * 角色权限关联实体
  *
  * @author lanlan
  */
 @Data
-@TableName("sys_user_role")
-public class SysUserRole implements Serializable {
+@TableName("redis_role_permission")
+public class RedisRolePermission implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
@@ -25,13 +25,13 @@ public class SysUserRole implements Serializable {
     private Long id;
 
     /**
-     * 用户ID
-     */
-    private Long userId;
-
-    /**
      * 角色ID
      */
     private Long roleId;
+
+    /**
+     * 权限ID
+     */
+    private Long permissionId;
 }
 

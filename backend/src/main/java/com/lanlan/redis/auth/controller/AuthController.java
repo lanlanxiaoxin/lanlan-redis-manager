@@ -2,7 +2,7 @@ package com.lanlan.redis.auth.controller;
 
 import com.lanlan.redis.auth.dto.LoginRequest;
 import com.lanlan.redis.auth.dto.LoginResponse;
-import com.lanlan.redis.auth.entity.SysUser;
+import com.lanlan.redis.auth.entity.RedisUser;
 import com.lanlan.redis.auth.service.SysUserService;
 import com.lanlan.redis.common.config.DataSourceContextHolder;
 import com.lanlan.redis.common.exception.BusinessException;
@@ -44,7 +44,7 @@ public class AuthController {
         
         try {
             // 查询用户
-            SysUser user = sysUserService.getUserByUsername(request.getUsername());
+            RedisUser user = sysUserService.getUserByUsername(request.getUsername());
             if (user == null) {
                 throw new BusinessException("用户名或密码错误");
             }
@@ -75,7 +75,7 @@ public class AuthController {
      * 用户注册
      */
     @PostMapping("/register")
-    public Result<String> register(@Validated @RequestBody SysUser user,
+    public Result<String> register(@Validated @RequestBody RedisUser user,
                                   @RequestParam String datasourceType) {
         sysUserService.register(user, datasourceType);
         return Result.success("注册成功");
@@ -107,7 +107,7 @@ public class AuthController {
         }
 
         String username = ((UserDetails) principal).getUsername();
-        SysUser user = sysUserService.getUserByUsername(username);
+        RedisUser user = sysUserService.getUserByUsername(username);
         if (user == null) {
             throw new BusinessException("用户不存在");
         }

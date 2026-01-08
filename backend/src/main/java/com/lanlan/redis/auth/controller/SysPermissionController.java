@@ -1,6 +1,6 @@
 package com.lanlan.redis.auth.controller;
 
-import com.lanlan.redis.auth.entity.SysPermission;
+import com.lanlan.redis.auth.entity.RedisPermission;
 import com.lanlan.redis.auth.service.SysPermissionService;
 import com.lanlan.redis.common.response.Result;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -26,8 +26,8 @@ public class SysPermissionController {
      */
     @GetMapping("/tree")
     @PreAuthorize("hasAuthority('system:permission:query')")
-    public Result<List<SysPermission>> tree() {
-        List<SysPermission> permissions = sysPermissionService.getPermissionTree();
+    public Result<List<RedisPermission>> tree() {
+        List<RedisPermission> permissions = sysPermissionService.getPermissionTree();
         return Result.success(permissions);
     }
 
@@ -36,7 +36,7 @@ public class SysPermissionController {
      */
     @GetMapping("/{id}")
     @PreAuthorize("hasAuthority('system:permission:query')")
-    public Result<SysPermission> getById(@PathVariable Long id) {
+    public Result<RedisPermission> getById(@PathVariable Long id) {
         return Result.success(sysPermissionService.getById(id));
     }
 
@@ -45,7 +45,7 @@ public class SysPermissionController {
      */
     @PostMapping
     @PreAuthorize("hasAuthority('system:permission:add')")
-    public Result<String> add(@RequestBody SysPermission permission) {
+    public Result<String> add(@RequestBody RedisPermission permission) {
         sysPermissionService.save(permission);
         return Result.success("新增成功");
     }
@@ -55,7 +55,7 @@ public class SysPermissionController {
      */
     @PutMapping
     @PreAuthorize("hasAuthority('system:permission:edit')")
-    public Result<String> update(@RequestBody SysPermission permission) {
+    public Result<String> update(@RequestBody RedisPermission permission) {
         sysPermissionService.updateById(permission);
         return Result.success("更新成功");
     }

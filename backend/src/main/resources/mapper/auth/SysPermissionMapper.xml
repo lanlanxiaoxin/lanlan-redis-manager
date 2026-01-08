@@ -3,21 +3,21 @@
 <mapper namespace="com.lanlan.redis.auth.mapper.SysPermissionMapper">
 
     <!-- 根据用户ID获取权限列表 -->
-    <select id="selectPermissionsByUserId" resultType="com.lanlan.redis.auth.entity.SysPermission">
+    <select id="selectPermissionsByUserId" resultType="com.lanlan.redis.auth.entity.RedisPermission">
         SELECT DISTINCT p.*
-        FROM sys_permission p
-        LEFT JOIN sys_role_permission rp ON p.id = rp.permission_id
-        LEFT JOIN sys_user_role ur ON rp.role_id = ur.role_id
+        FROM redis_permission p
+        LEFT JOIN redis_role_permission rp ON p.id = rp.permission_id
+        LEFT JOIN redis_user_role ur ON rp.role_id = ur.role_id
         WHERE ur.user_id = #{userId}
         AND p.deleted = 0
         ORDER BY p.sort ASC
     </select>
 
     <!-- 根据角色ID获取权限列表 -->
-    <select id="selectPermissionsByRoleId" resultType="com.lanlan.redis.auth.entity.SysPermission">
+    <select id="selectPermissionsByRoleId" resultType="com.lanlan.redis.auth.entity.RedisPermission">
         SELECT p.*
-        FROM sys_permission p
-        LEFT JOIN sys_role_permission rp ON p.id = rp.permission_id
+        FROM redis_permission p
+        LEFT JOIN redis_role_permission rp ON p.id = rp.permission_id
         WHERE rp.role_id = #{roleId}
         AND p.deleted = 0
         ORDER BY p.sort ASC

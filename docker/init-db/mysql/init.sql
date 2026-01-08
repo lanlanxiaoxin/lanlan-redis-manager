@@ -6,8 +6,8 @@ SET FOREIGN_KEY_CHECKS = 0;
 -- ----------------------------
 -- 系统用户表
 -- ----------------------------
-DROP TABLE IF EXISTS `sys_user`;
-CREATE TABLE `sys_user` (
+DROP TABLE IF EXISTS `redis_user`;
+CREATE TABLE `redis_user` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '用户ID',
   `username` varchar(50) NOT NULL COMMENT '用户名',
   `password` varchar(255) NOT NULL COMMENT '密码',
@@ -29,8 +29,8 @@ CREATE TABLE `sys_user` (
 -- ----------------------------
 -- 系统角色表
 -- ----------------------------
-DROP TABLE IF EXISTS `sys_role`;
-CREATE TABLE `sys_role` (
+DROP TABLE IF EXISTS `redis_role`;
+CREATE TABLE `redis_role` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '角色ID',
   `code` varchar(50) NOT NULL COMMENT '角色编码',
   `name` varchar(50) NOT NULL COMMENT '角色名称',
@@ -48,8 +48,8 @@ CREATE TABLE `sys_role` (
 -- ----------------------------
 -- 系统权限表
 -- ----------------------------
-DROP TABLE IF EXISTS `sys_permission`;
-CREATE TABLE `sys_permission` (
+DROP TABLE IF EXISTS `redis_permission`;
+CREATE TABLE `redis_permission` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '权限ID',
   `parent_id` bigint DEFAULT '0' COMMENT '父权限ID',
   `code` varchar(100) NOT NULL COMMENT '权限编码',
@@ -67,8 +67,8 @@ CREATE TABLE `sys_permission` (
 -- ----------------------------
 -- 用户角色关联表
 -- ----------------------------
-DROP TABLE IF EXISTS `sys_user_role`;
-CREATE TABLE `sys_user_role` (
+DROP TABLE IF EXISTS `redis_user_role`;
+CREATE TABLE `redis_user_role` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '主键ID',
   `user_id` bigint NOT NULL COMMENT '用户ID',
   `role_id` bigint NOT NULL COMMENT '角色ID',
@@ -80,8 +80,8 @@ CREATE TABLE `sys_user_role` (
 -- ----------------------------
 -- 角色权限关联表
 -- ----------------------------
-DROP TABLE IF EXISTS `sys_role_permission`;
-CREATE TABLE `sys_role_permission` (
+DROP TABLE IF EXISTS `redis_role_permission`;
+CREATE TABLE `redis_role_permission` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '主键ID',
   `role_id` bigint NOT NULL COMMENT '角色ID',
   `permission_id` bigint NOT NULL COMMENT '权限ID',
@@ -142,15 +142,15 @@ CREATE TABLE `operation_log` (
 -- ----------------------------
 
 -- 插入管理员用户（密码：admin123）
-INSERT INTO `sys_user` (`id`, `username`, `password`, `nickname`, `status`, `datasource_type`) 
+INSERT INTO `redis_user` (`id`, `username`, `password`, `nickname`, `status`, `datasource_type`) 
 VALUES (1, 'admin', '$2a$10$7JB720yubVSZvUI0rEqK/.VqGOZTH.ulu33dHOyTfmqZAqkGBjc6i', '管理员', 0, 'mysql');
 
 -- 插入管理员角色
-INSERT INTO `sys_role` (`id`, `code`, `name`, `description`, `sort`) 
+INSERT INTO `redis_role` (`id`, `code`, `name`, `description`, `sort`) 
 VALUES (1, 'ROLE_SUPER_ADMIN', '超级管理员', '拥有所有权限', 0);
 
 -- 插入权限
-INSERT INTO `sys_permission` (`id`, `parent_id`, `code`, `name`, `type`, `path`, `icon`, `sort`) VALUES
+INSERT INTO `redis_permission` (`id`, `parent_id`, `code`, `name`, `type`, `path`, `icon`, `sort`) VALUES
 (1, 0, 'system', '系统管理', 'menu', '/system', 'Setting', 1),
 (2, 1, 'system:user:query', '用户查询', 'button', NULL, NULL, 1),
 (3, 1, 'system:user:add', '用户新增', 'button', NULL, NULL, 2),
@@ -178,11 +178,11 @@ INSERT INTO `sys_permission` (`id`, `parent_id`, `code`, `name`, `type`, `path`,
 (28, 20, 'redis:data:delete', '数据删除', 'button', NULL, NULL, 8);
 
 -- 关联用户和角色
-INSERT INTO `sys_user_role` (`user_id`, `role_id`) VALUES (1, 1);
+INSERT INTO `redis_user_role` (`user_id`, `role_id`) VALUES (1, 1);
 
 -- 关联角色和权限
-INSERT INTO `sys_role_permission` (`role_id`, `permission_id`) 
-SELECT 1, id FROM `sys_permission`;
+INSERT INTO `redis_role_permission` (`role_id`, `permission_id`) 
+SELECT 1, id FROM `redis_permission`;
 
 -- ----------------------------
 -- 监控指标表

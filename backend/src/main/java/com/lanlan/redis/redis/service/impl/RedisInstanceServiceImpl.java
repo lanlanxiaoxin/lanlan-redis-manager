@@ -1,5 +1,7 @@
 package com.lanlan.redis.redis.service.impl;
 
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.baomidou.mybatisplus.extension.conditions.query.QueryChainWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.lanlan.redis.common.exception.BusinessException;
 import com.lanlan.redis.redis.client.RedisClientFactory;
@@ -30,7 +32,10 @@ public class RedisInstanceServiceImpl extends ServiceImpl<RedisInstanceMapper, R
 
     @Override
     public boolean testConnection(RedisInstance instance) {
-        return redisClientFactory.testConnection(instance);
+
+        // 获取真实数据库的instance信息
+        RedisInstance realInstance = this.getById(instance.getId());
+        return redisClientFactory.testConnection(realInstance);
     }
 
     @Override

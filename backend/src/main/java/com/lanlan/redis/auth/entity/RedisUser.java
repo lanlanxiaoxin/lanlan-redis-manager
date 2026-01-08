@@ -7,56 +7,61 @@ import java.io.Serializable;
 import java.time.LocalDateTime;
 
 /**
- * 系统权限实体
+ * 系统用户实体
  *
  * @author lanlan
  */
 @Data
-@TableName("sys_permission")
-public class SysPermission implements Serializable {
+@TableName("redis_user")
+public class RedisUser implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
     /**
-     * 权限ID
+     * 用户ID
      */
     @TableId(value = "id", type = IdType.AUTO)
     private Long id;
 
     /**
-     * 父权限ID
+     * 用户名
      */
-    private Long parentId;
+    private String username;
 
     /**
-     * 权限编码
+     * 密码
      */
-    private String code;
+    private String password;
 
     /**
-     * 权限名称
+     * 昵称
      */
-    private String name;
+    private String nickname;
 
     /**
-     * 权限类型（menu菜单 button按钮）
+     * 邮箱
      */
-    private String type;
+    private String email;
 
     /**
-     * 路由路径
+     * 手机号
      */
-    private String path;
+    private String phone;
 
     /**
-     * 图标
+     * 头像
      */
-    private String icon;
+    private String avatar;
 
     /**
-     * 排序
+     * 用户状态（0正常 1禁用）
      */
-    private Integer sort;
+    private Integer status;
+
+    /**
+     * 数据源类型（mysql/oracle/kingbase）
+     */
+    private String datasourceType;
 
     /**
      * 删除标志（0未删除 1已删除）
@@ -75,5 +80,15 @@ public class SysPermission implements Serializable {
      */
     @TableField(fill = FieldFill.INSERT_UPDATE)
     private LocalDateTime updateTime;
+
+    /**
+     * 创建者
+     */
+    private Long createBy;
+
+    /**
+     * 更新者
+     */
+    private Long updateBy;
 }
 

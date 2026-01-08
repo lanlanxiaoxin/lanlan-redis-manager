@@ -8,6 +8,7 @@ import io.lettuce.core.RedisURI;
 import io.lettuce.core.api.StatefulRedisConnection;
 import io.lettuce.core.cluster.RedisClusterClient;
 import io.lettuce.core.cluster.api.StatefulRedisClusterConnection;
+import jodd.util.StringUtil;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
@@ -95,6 +96,10 @@ public class RedisClientFactory {
             builder = RedisURI.builder()
                     .withHost(instance.getHost())
                     .withPort(instance.getPort());
+            if(StringUtil.isNotBlank(instance.getPassword())){
+                builder.withPassword(instance.getPassword());
+            }
+
         }
 
         // 设置密码

@@ -1,7 +1,7 @@
 package com.lanlan.redis.auth.mapper;
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
-import com.lanlan.redis.auth.entity.SysRole;
+import com.lanlan.redis.auth.entity.RedisRole;
 import org.apache.ibatis.annotations.Mapper;
 
 /**
@@ -10,6 +10,6 @@ import org.apache.ibatis.annotations.Mapper;
  * @author lanlan
  */
 @Mapper
-public interface SysRoleMapper extends BaseMapper<SysRole> {
+public interface SysRoleMapper extends BaseMapper<RedisRole> {
 }
 

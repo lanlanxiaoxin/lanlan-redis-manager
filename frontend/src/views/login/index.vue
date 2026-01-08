@@ -17,11 +17,11 @@
         </el-form-item>
         
         <el-form-item label="数据源" prop="datasourceType">
-          <el-select v-model="loginForm.datasourceType" placeholder="请选择数据源" disabled>
+          <el-select v-model="loginForm.datasourceType" placeholder="请选择数据源">
             <el-option label="MySQL" value="mysql" />
+            <el-option label="人大金仓" value="kingbase" />
             <!-- Oracle和人大金仓暂未启用 -->
             <!-- <el-option label="Oracle" value="oracle" /> -->
-            <!-- <el-option label="人大金仓" value="kingbase" /> -->
           </el-select>
         </el-form-item>
         
@@ -51,7 +51,7 @@ const loading = ref(false)
 const loginForm = ref({
   username: '',
   password: '',
-  datasourceType: 'mysql'
+  datasourceType: 'kingbase'
 })
 
 const rules = {

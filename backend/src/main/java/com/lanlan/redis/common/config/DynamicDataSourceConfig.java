@@ -40,11 +40,11 @@ public class DynamicDataSourceConfig {
     /**
      * 人大金仓数据源
      */
-//    @Bean
-//    @ConfigurationProperties("spring.datasource.druid.kingbase")
-//    public DataSource kingbaseDataSource() {
-//        return DruidDataSourceBuilder.create().build();
-//    }
+/*    @Bean
+    @ConfigurationProperties("spring.datasource.druid.kingbase")
+    public DataSource kingbaseDataSource() {
+        return DruidDataSourceBuilder.create().build();
+    }*/
 
     /**
      * 动态数据源
@@ -63,7 +63,7 @@ public class DynamicDataSourceConfig {
         dynamicDataSource.setTargetDataSources(dataSourceMap);
         
         // 设置默认数据源
-        dynamicDataSource.setDefaultTargetDataSource(mysqlDataSource());
+//        dynamicDataSource.setDefaultTargetDataSource(kingbaseDataSource());
         
         return dynamicDataSource;
     }

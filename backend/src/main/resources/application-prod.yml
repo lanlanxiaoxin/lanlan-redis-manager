@@ -2,6 +2,12 @@ spring:
   datasource:
     type: com.alibaba.druid.pool.DruidDataSource
     druid:
+      # 人大金仓数据源
+      kingbase:
+        url: jdbc:kingbase8://10.235.34.170:54321/aicjt01?schema=sinojzhc
+        username: sinojzhc
+        password: pansoft_2025
+        driver-class-name: com.kingbase8.Driver
       initial-size: 10
       min-idle: 10
       max-active: 50
@@ -17,13 +23,24 @@ spring:
       filters: stat,wall
       stat-view-servlet:
         enabled: false
-
+  redis:
+    host: 10.235.57.131
+    port: 6379
+    password: Pansoft#2025
+    database: 0  # Redis服务器禁用了multi-db，只能使用数据库0
+    timeout: 3000ms
+    lettuce:
+      pool:
+        max-active: 20
+        max-idle: 10
+        min-idle: 5
+        max-wait: -1ms
 # JWT配置
 jwt:
-  secret: ${JWT_SECRET:change-this-secret-in-production}
-  expiration: 86400000
+  secret: redis-manager-secret-key-change-in-production
+  expiration: 86400000  # 24小时
   header: Authorization
-  prefix: Bearer 
+  prefix: Bearer
 
 # 监控配置
 monitor:

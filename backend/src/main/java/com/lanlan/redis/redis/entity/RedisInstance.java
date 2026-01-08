@@ -50,7 +50,10 @@ public class RedisInstance implements Serializable {
 
     /**
      * 数据库索引（仅standalone和sentinel）
+     * mysql ： `database`
+     * 人大金仓： database
      */
+//    @TableField("database")//
     @TableField("`database`")
     private Integer database;
 

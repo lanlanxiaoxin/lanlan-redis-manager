@@ -103,7 +103,6 @@
           :props="treeProps"
           node-key="id"
           :expand-on-click-node="false"
-          default-expand-all
           class="key-tree"
         >
           <template #default="{ node, data }">
@@ -112,15 +111,23 @@
                 <el-icon v-if="!data.isLeaf" style="margin-right: 5px"><Folder /></el-icon>
                 <el-icon v-else style="margin-right: 5px"><Document /></el-icon>
                 {{ data.label }}
+                <el-tag v-if="!data.isLeaf" size="small" type="info" style="margin-left: 8px">
+                  {{ countKeysInNode(data) }}个Key
+                </el-tag>
               </span>
               <span class="node-type" v-if="data.isLeaf">
                 <el-tag :type="getTypeColor(data.type)" size="small">{{ data.type }}</el-tag>
               </span>
-              <span class="node-actions" v-if="data.isLeaf">
-                <el-button size="small" @click.stop="handleViewTree(data)" :icon="View" link>查看</el-button>
-                <el-button size="small" type="primary" @click.stop="handleEditTree(data)" :icon="Edit" link>编辑</el-button>
-                <el-button size="small" type="warning" @click.stop="handleSetTTLTree(data)" :icon="Timer" link>TTL</el-button>
-                <el-button size="small" type="danger" @click.stop="handleDeleteKeyTree(data)" :icon="Delete" link>删除</el-button>
+              <span class="node-actions">
+                <template v-if="data.isLeaf">
+                  <el-button size="small" @click.stop="handleViewTree(data)" :icon="View" link>查看</el-button>
+                  <el-button size="small" type="primary" @click.stop="handleEditTree(data)" :icon="Edit" link>编辑</el-button>
+                  <el-button size="small" type="warning" @click.stop="handleSetTTLTree(data)" :icon="Timer" link>TTL</el-button>
+                  <el-button size="small" type="danger" @click.stop="handleDeleteKeyTree(data)" :icon="Delete" link>删除</el-button>
+                </template>
+                <template v-else>
+                  <el-button size="small" type="danger" @click.stop="handleDeleteTreeCascade(data)" :icon="Delete" link>级联删除</el-button>
+                </template>
               </span>
             </div>
           </template>
@@ -637,6 +644,85 @@ const handleDeleteKeyTree = async (data) => {
     if (error !== 'cancel') {
       console.error('删除Key失败：', error)
     }
+  }
+}
+
+// 递归收集节点及其所有子节点中的Key
+const collectKeysFromNode = (node) => {
+  const keys = []
+  
+  // 如果是叶子节点，添加该Key
+  if (node.isLeaf && node.fullKey) {
+    keys.push(node.fullKey)
+  }
+  
+  // 递归处理子节点
+  if (node.children && node.children.length > 0) {
+    for (const child of node.children) {
+      keys.push(...collectKeysFromNode(child))
+    }
+  }
+  
+  return keys
+}
+
+// 统计节点下的Key数量
+const countKeysInNode = (node) => {
+  return collectKeysFromNode(node).length
+}
+
+// 级联删除（树形）
+const handleDeleteTreeCascade = async (data) => {
+  if (!selectedInstance.value) return
+  
+  // 收集所有要删除的Key
+  const keysToDelete = collectKeysFromNode(data)
+  
+  if (keysToDelete.length === 0) {
+    ElMessage.warning('该文件夹下没有Key')
+    return
+  }
+  
+  try {
+    // 构建确认消息
+    let confirmMessage = ''
+    if (data.isLeaf) {
+      confirmMessage = `确定要删除Key "${data.label}" 吗？`
+    } else {
+      // 显示前几个Key作为预览
+      const previewKeys = keysToDelete.slice(0, 5).map(key => `  • ${key}`).join('\n')
+      const moreKeys = keysToDelete.length > 5 ? `\n  ... 还有 ${keysToDelete.length - 5} 个Key` : ''
+      confirmMessage = `确定要级联删除文件夹 "${data.fullKey || data.label}" 下的所有 ${keysToDelete.length} 个Key吗？\n\n将要删除的Key：\n${previewKeys}${moreKeys}\n\n⚠️ 警告：此操作不可恢复！`
+    }
+    
+    await ElMessageBox.confirm(confirmMessage, '级联删除确认', {
+      type: 'warning',
+      confirmButtonText: '确定删除',
+      cancelButtonText: '取消',
+      dangerouslyUseHTMLString: false
+    })
+    
+    loading.value = true
+    
+    // 批量删除所有Key（分批处理，避免一次性删除过多）
+    const batchSize = 100
+    let deletedCount = 0
+    
+    for (let i = 0; i < keysToDelete.length; i += batchSize) {
+      const batch = keysToDelete.slice(i, i + batchSize)
+      await deleteKeys(selectedInstance.value, batch)
+      deletedCount += batch.length
+    }
+    
+    ElMessage.success(`成功删除 ${deletedCount} 个Key`)
+    handleSearch()
+  } catch (error) {
+    if (error !== 'cancel') {
+      console.error('级联删除失败：', error)
+      ElMessage.error('删除失败：' + (error.response?.data?.message || error.message))
+    }
+  } finally {
+    loading.value = false
   }
 }
 

@@ -12,6 +12,10 @@ import org.springframework.scheduling.annotation.EnableScheduling;
  * @author lanlan
  */
 @SpringBootApplication
+//@SpringBootApplication(exclude = {
+//    org.redisson.spring.starter.RedissonAutoConfiguration.class,
+//    org.redisson.spring.starter.RedissonAutoConfigurationV2.class
+//})
 @MapperScan("com.lanlan.redis.**.mapper")
 @EnableScheduling
 @EnableAsync

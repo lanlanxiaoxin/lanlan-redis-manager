@@ -2,7 +2,7 @@ package com.lanlan.redis.auth.controller;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.lanlan.redis.auth.entity.SysUser;
+import com.lanlan.redis.auth.entity.RedisUser;
 import com.lanlan.redis.auth.service.SysUserService;
 import com.lanlan.redis.common.annotation.OperationLog;
 import com.lanlan.redis.common.constant.SystemConstants;
@@ -32,19 +32,19 @@ public class SysUserController {
      */
     @GetMapping("/page")
     @PreAuthorize("hasAuthority('system:user:query')")
-    public PageResult<SysUser> page(@RequestParam(defaultValue = "1") Long current,
-                                     @RequestParam(defaultValue = "10") Long size,
-                                     @RequestParam(required = false) String username,
-                                     @RequestParam(required = false) Integer status) {
-        Page<SysUser> page = new Page<>(current, size);
+    public PageResult<RedisUser> page(@RequestParam(defaultValue = "1") Long current,
+                                      @RequestParam(defaultValue = "10") Long size,
+                                      @RequestParam(required = false) String username,
+                                      @RequestParam(required = false) Integer status) {
+        Page<RedisUser> page = new Page<>(current, size);
         
-        LambdaQueryWrapper<SysUser> wrapper = new LambdaQueryWrapper<>();
-        wrapper.like(StringUtils.hasText(username), SysUser::getUsername, username);
-        wrapper.eq(status != null, SysUser::getStatus, status);
-        wrapper.eq(SysUser::getDeleted, SystemConstants.DeleteFlag.NOT_DELETED);
-        wrapper.orderByDesc(SysUser::getCreateTime);
+        LambdaQueryWrapper<RedisUser> wrapper = new LambdaQueryWrapper<>();
+        wrapper.like(StringUtils.hasText(username), RedisUser::getUsername, username);
+        wrapper.eq(status != null, RedisUser::getStatus, status);
+        wrapper.eq(RedisUser::getDeleted, SystemConstants.DeleteFlag.NOT_DELETED);
+        wrapper.orderByDesc(RedisUser::getCreateTime);
         
-        Page<SysUser> result = sysUserService.page(page, wrapper);
+        Page<RedisUser> result = sysUserService.page(page, wrapper);
         
         // 清除密码字段
         result.getRecords().forEach(user -> user.setPassword(null));
@@ -57,8 +57,8 @@ public class SysUserController {
      */
     @GetMapping("/{id}")
     @PreAuthorize("hasAuthority('system:user:query')")
-    public Result<SysUser> getById(@PathVariable Long id) {
-        SysUser user = sysUserService.getById(id);
+    public Result<RedisUser> getById(@PathVariable Long id) {
+        RedisUser user = sysUserService.getById(id);
         if (user != null) {
             user.setPassword(null);
         }
@@ -70,7 +70,7 @@ public class SysUserController {
      */
     @PostMapping
     @PreAuthorize("hasAuthority('system:user:add')")
-    public Result<String> add(@RequestBody SysUser user) {
+    public Result<String> add(@RequestBody RedisUser user) {
         sysUserService.createUser(user);
         return Result.success("新增成功");
     }
@@ -80,7 +80,7 @@ public class SysUserController {
      */
     @PutMapping
     @PreAuthorize("hasAuthority('system:user:edit')")
-    public Result<String> update(@RequestBody SysUser user) {
+    public Result<String> update(@RequestBody RedisUser user) {
         sysUserService.updateUser(user);
         return Result.success("更新成功");
     }

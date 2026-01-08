@@ -1,7 +1,7 @@
 package com.lanlan.redis.auth.service;
 
 import com.baomidou.mybatisplus.extension.service.IService;
-import com.lanlan.redis.auth.entity.SysRole;
+import com.lanlan.redis.auth.entity.RedisRole;
 
 import java.util.List;
 
@@ -10,7 +10,7 @@ import java.util.List;
  *
  * @author lanlan
  */
-public interface SysRoleService extends IService<SysRole> {
+public interface SysRoleService extends IService<RedisRole> {
 
     /**
      * 分配权限
@@ -25,6 +25,6 @@ public interface SysRoleService extends IService<SysRole> {
     /**
      * 根据用户ID获取角色列表
      */
-    List<SysRole> getRolesByUserId(Long userId);
+    List<RedisRole> getRolesByUserId(Long userId);
 }
 

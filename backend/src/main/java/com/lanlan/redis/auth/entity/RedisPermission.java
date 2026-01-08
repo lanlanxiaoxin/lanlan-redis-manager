@@ -7,36 +7,51 @@ import java.io.Serializable;
 import java.time.LocalDateTime;
 
 /**
- * 系统角色实体
+ * 系统权限实体
  *
  * @author lanlan
  */
 @Data
-@TableName("sys_role")
-public class SysRole implements Serializable {
+@TableName("redis_permission")
+public class RedisPermission implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
     /**
-     * 角色ID
+     * 权限ID
      */
     @TableId(value = "id", type = IdType.AUTO)
     private Long id;
 
     /**
-     * 角色编码
+     * 父权限ID
+     */
+    private Long parentId;
+
+    /**
+     * 权限编码
      */
     private String code;
 
     /**
-     * 角色名称
+     * 权限名称
      */
     private String name;
 
     /**
-     * 角色描述
+     * 权限类型（menu菜单 button按钮）
      */
-    private String description;
+    private String type;
+
+    /**
+     * 路由路径
+     */
+    private String path;
+
+    /**
+     * 图标
+     */
+    private String icon;
 
     /**
      * 排序
@@ -60,15 +75,5 @@ public class SysRole implements Serializable {
      */
     @TableField(fill = FieldFill.INSERT_UPDATE)
     private LocalDateTime updateTime;
-
-    /**
-     * 创建者
-     */
-    private Long createBy;
-
-    /**
-     * 更新者
-     */
-    private Long updateBy;
 }
 

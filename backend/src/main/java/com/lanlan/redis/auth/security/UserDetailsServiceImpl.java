@@ -1,8 +1,8 @@
 package com.lanlan.redis.auth.security;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.lanlan.redis.auth.entity.SysUser;
-import com.lanlan.redis.auth.entity.SysPermission;
+import com.lanlan.redis.auth.entity.RedisUser;
+import com.lanlan.redis.auth.entity.RedisPermission;
 import com.lanlan.redis.auth.mapper.SysUserMapper;
 import com.lanlan.redis.auth.service.SysPermissionService;
 import com.lanlan.redis.common.constant.SystemConstants;
@@ -35,11 +35,11 @@ public class UserDetailsServiceImpl implements UserDetailsService {
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
         // 查询用户
-        LambdaQueryWrapper<SysUser> wrapper = new LambdaQueryWrapper<>();
-        wrapper.eq(SysUser::getUsername, username);
-        wrapper.eq(SysUser::getDeleted, SystemConstants.DeleteFlag.NOT_DELETED);
+        LambdaQueryWrapper<RedisUser> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(RedisUser::getUsername, username);
+        wrapper.eq(RedisUser::getDeleted, SystemConstants.DeleteFlag.NOT_DELETED);
         
-        SysUser user = sysUserMapper.selectOne(wrapper);
+        RedisUser user = sysUserMapper.selectOne(wrapper);
         if (user == null) {
             throw new UsernameNotFoundException("用户不存在: " + username);
         }
@@ -50,8 +50,12 @@ public class UserDetailsServiceImpl implements UserDetailsService {
         }
 
         // 获取用户权限
-        List<SysPermission> permissions = sysPermissionService.getPermissionsByUserId(user.getId());
+        List<RedisPermission> permissions = sysPermissionService.getPermissionsByUserId(user.getId());
         Collection<? extends GrantedAuthority> authorities = permissions.stream()
+                .filter(permission -> permission != null 
+                    && "button".equals(permission.getType()) 
+                    && permission.getCode() != null 
+                    && !permission.getCode().trim().isEmpty())
                 .map(permission -> new SimpleGrantedAuthority(permission.getCode()))
                 .collect(Collectors.toList());
 

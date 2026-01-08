@@ -7,61 +7,41 @@ import java.io.Serializable;
 import java.time.LocalDateTime;
 
 /**
- * 系统用户实体
+ * 系统角色实体
  *
  * @author lanlan
  */
 @Data
-@TableName("sys_user")
-public class SysUser implements Serializable {
+@TableName("redis_role")
+public class RedisRole implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
     /**
-     * 用户ID
+     * 角色ID
      */
     @TableId(value = "id", type = IdType.AUTO)
     private Long id;
 
     /**
-     * 用户名
+     * 角色编码
      */
-    private String username;
+    private String code;
 
     /**
-     * 密码
+     * 角色名称
      */
-    private String password;
+    private String name;
 
     /**
-     * 昵称
+     * 角色描述
      */
-    private String nickname;
+    private String description;
 
     /**
-     * 邮箱
+     * 排序
      */
-    private String email;
-
-    /**
-     * 手机号
-     */
-    private String phone;
-
-    /**
-     * 头像
-     */
-    private String avatar;
-
-    /**
-     * 用户状态（0正常 1禁用）
-     */
-    private Integer status;
-
-    /**
-     * 数据源类型（mysql/oracle/kingbase）
-     */
-    private String datasourceType;
+    private Integer sort;
 
     /**
      * 删除标志（0未删除 1已删除）

@@ -2,7 +2,7 @@ package com.lanlan.redis.auth.controller;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.lanlan.redis.auth.entity.SysRole;
+import com.lanlan.redis.auth.entity.RedisRole;
 import com.lanlan.redis.auth.service.SysRoleService;
 import com.lanlan.redis.common.constant.SystemConstants;
 import com.lanlan.redis.common.response.PageResult;
@@ -31,17 +31,17 @@ public class SysRoleController {
      */
     @GetMapping("/page")
     @PreAuthorize("hasAuthority('system:role:query')")
-    public PageResult<SysRole> page(@RequestParam(defaultValue = "1") Long current,
-                                     @RequestParam(defaultValue = "10") Long size,
-                                     @RequestParam(required = false) String name) {
-        Page<SysRole> page = new Page<>(current, size);
+    public PageResult<RedisRole> page(@RequestParam(defaultValue = "1") Long current,
+                                      @RequestParam(defaultValue = "10") Long size,
+                                      @RequestParam(required = false) String name) {
+        Page<RedisRole> page = new Page<>(current, size);
         
-        LambdaQueryWrapper<SysRole> wrapper = new LambdaQueryWrapper<>();
-        wrapper.like(StringUtils.hasText(name), SysRole::getName, name);
-        wrapper.eq(SysRole::getDeleted, SystemConstants.DeleteFlag.NOT_DELETED);
-        wrapper.orderByAsc(SysRole::getSort);
+        LambdaQueryWrapper<RedisRole> wrapper = new LambdaQueryWrapper<>();
+        wrapper.like(StringUtils.hasText(name), RedisRole::getName, name);
+        wrapper.eq(RedisRole::getDeleted, SystemConstants.DeleteFlag.NOT_DELETED);
+        wrapper.orderByAsc(RedisRole::getSort);
         
-        Page<SysRole> result = sysRoleService.page(page, wrapper);
+        Page<RedisRole> result = sysRoleService.page(page, wrapper);
         return PageResult.of(result.getCurrent(), result.getSize(), result.getTotal(), result.getRecords());
     }
 
@@ -50,10 +50,10 @@ public class SysRoleController {
      */
     @GetMapping("/list")
     @PreAuthorize("hasAuthority('system:role:query')")
-    public Result<List<SysRole>> list() {
-        LambdaQueryWrapper<SysRole> wrapper = new LambdaQueryWrapper<>();
-        wrapper.eq(SysRole::getDeleted, SystemConstants.DeleteFlag.NOT_DELETED);
-        wrapper.orderByAsc(SysRole::getSort);
+    public Result<List<RedisRole>> list() {
+        LambdaQueryWrapper<RedisRole> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(RedisRole::getDeleted, SystemConstants.DeleteFlag.NOT_DELETED);
+        wrapper.orderByAsc(RedisRole::getSort);
         return Result.success(sysRoleService.list(wrapper));
     }
 
@@ -62,7 +62,7 @@ public class SysRoleController {
      */
     @GetMapping("/{id}")
     @PreAuthorize("hasAuthority('system:role:query')")
-    public Result<SysRole> getById(@PathVariable Long id) {
+    public Result<RedisRole> getById(@PathVariable Long id) {
         return Result.success(sysRoleService.getById(id));
     }
 
@@ -71,7 +71,7 @@ public class SysRoleController {
      */
     @PostMapping
     @PreAuthorize("hasAuthority('system:role:add')")
-    public Result<String> add(@RequestBody SysRole role) {
+    public Result<String> add(@RequestBody RedisRole role) {
         sysRoleService.save(role);
         return Result.success("新增成功");
     }
@@ -81,7 +81,7 @@ public class SysRoleController {
      */
     @PutMapping
     @PreAuthorize("hasAuthority('system:role:edit')")
-    public Result<String> update(@RequestBody SysRole role) {
+    public Result<String> update(@RequestBody RedisRole role) {
         sysRoleService.updateById(role);
         return Result.success("更新成功");
     }

@@ -2,8 +2,8 @@ package com.lanlan.redis.auth.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.lanlan.redis.auth.entity.SysUser;
-import com.lanlan.redis.auth.entity.SysUserRole;
+import com.lanlan.redis.auth.entity.RedisUser;
+import com.lanlan.redis.auth.entity.RedisUserRole;
 import com.lanlan.redis.auth.mapper.SysUserMapper;
 import com.lanlan.redis.auth.mapper.SysUserRoleMapper;
 import com.lanlan.redis.auth.service.SysUserService;
@@ -24,7 +24,7 @@ import java.util.stream.Collectors;
  * @author lanlan
  */
 @Service
-public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> implements SysUserService {
+public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, RedisUser> implements SysUserService {
 
     @Autowired
     private PasswordEncoder passwordEncoder;
@@ -33,16 +33,16 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
     private SysUserRoleMapper sysUserRoleMapper;
 
     @Override
-    public SysUser getUserByUsername(String username) {
-        LambdaQueryWrapper<SysUser> wrapper = new LambdaQueryWrapper<>();
-        wrapper.eq(SysUser::getUsername, username);
-        wrapper.eq(SysUser::getDeleted, SystemConstants.DeleteFlag.NOT_DELETED);
+    public RedisUser getUserByUsername(String username) {
+        LambdaQueryWrapper<RedisUser> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(RedisUser::getUsername, username);
+        wrapper.eq(RedisUser::getDeleted, SystemConstants.DeleteFlag.NOT_DELETED);
         return this.getOne(wrapper);
     }
 
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public void register(SysUser user, String datasourceType) {
+    public void register(RedisUser user, String datasourceType) {
         // 设置数据源
         DataSourceContextHolder.setDataSource(datasourceType);
         
@@ -66,7 +66,7 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
 
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public void createUser(SysUser user) {
+    public void createUser(RedisUser user) {
         // 检查用户名是否存在
         if (getUserByUsername(user.getUsername()) != null) {
             throw new BusinessException("用户名已存在");
@@ -84,7 +84,7 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
         
         // 设置默认数据源
         if (user.getDatasourceType() == null) {
-            user.setDatasourceType(SystemConstants.DataSourceType.MYSQL);
+            user.setDatasourceType(SystemConstants.DataSourceType.KINGBASE);
         }
 
         // 保存用户
@@ -93,8 +93,8 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
 
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public void updateUser(SysUser user) {
-        SysUser existUser = this.getById(user.getId());
+    public void updateUser(RedisUser user) {
+        RedisUser existUser = this.getById(user.getId());
         if (existUser == null) {
             throw new BusinessException("用户不存在");
         }
@@ -115,14 +115,14 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
     @Transactional(rollbackFor = Exception.class)
     public void assignRoles(Long userId, List<Long> roleIds) {
         // 删除原有角色
-        LambdaQueryWrapper<SysUserRole> wrapper = new LambdaQueryWrapper<>();
-        wrapper.eq(SysUserRole::getUserId, userId);
+        LambdaQueryWrapper<RedisUserRole> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(RedisUserRole::getUserId, userId);
         sysUserRoleMapper.delete(wrapper);
 
         // 分配新角色
         if (roleIds != null && !roleIds.isEmpty()) {
             for (Long roleId : roleIds) {
-                SysUserRole userRole = new SysUserRole();
+                RedisUserRole userRole = new RedisUserRole();
                 userRole.setUserId(userId);
                 userRole.setRoleId(roleId);
                 sysUserRoleMapper.insert(userRole);
@@ -132,11 +132,11 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
 
     @Override
     public List<Long> getRoleIdsByUserId(Long userId) {
-        LambdaQueryWrapper<SysUserRole> wrapper = new LambdaQueryWrapper<>();
-        wrapper.eq(SysUserRole::getUserId, userId);
-        List<SysUserRole> userRoles = sysUserRoleMapper.selectList(wrapper);
+        LambdaQueryWrapper<RedisUserRole> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(RedisUserRole::getUserId, userId);
+        List<RedisUserRole> userRoles = sysUserRoleMapper.selectList(wrapper);
         return userRoles.stream()
-                .map(SysUserRole::getRoleId)
+                .map(RedisUserRole::getRoleId)
                 .collect(Collectors.toList());
     }
 
@@ -144,7 +144,7 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
     @Transactional(rollbackFor = Exception.class)
     public void changePassword(Long userId, String oldPassword, String newPassword) {
         // 获取用户信息
-        SysUser user = this.getById(userId);
+        RedisUser user = this.getById(userId);
         if (user == null) {
             throw new BusinessException("用户不存在");
         }
@@ -172,7 +172,7 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
     @Transactional(rollbackFor = Exception.class)
     public void resetPassword(Long userId, String newPassword) {
         // 获取用户信息
-        SysUser user = this.getById(userId);
+        RedisUser user = this.getById(userId);
         if (user == null) {
             throw new BusinessException("用户不存在");
         }
