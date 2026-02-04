@@ -4,9 +4,9 @@ spring:
     druid:
       # MySQL数据源
       mysql:
-        url: jdbc:mysql://rm-2zeg6o7n8b96747d06o.mysql.rds.aliyuncs.com:3306/lanlan_redis_manager?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai
-        username: guanzhixin
-        password: Gzx123+-
+        url: jdbc:mysql://127.0.0.1:3306/lanlan_redis_manager?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai
+        username: username
+        password: password
         driver-class-name: com.mysql.cj.jdbc.Driver
       # Oracle数据源（已禁用）
 #      oracle:
@@ -16,9 +16,9 @@ spring:
 #        driver-class-name: oracle.jdbc.OracleDriver
       # 人大金仓数据源
 #      kingbase:
-#        url: jdbc:kingbase8://10.235.37.130:3729/aicjt01?schema=sinojzhc
-#        username: sinojzhc
-#        password: pansoft_2025
+#        url: jdbc:kingbase8://127.0.0.1:54321/database?schema=schema
+#        username: username
+#        password: password
 #        driver-class-name: com.kingbase8.Driver
       # 连接池配置
       initial-size: 5
@@ -46,7 +46,7 @@ spring:
   redis:
     host: localhost
     port: 6379
-    database: 2
+    database: 0
     timeout: 3000ms
     lettuce:
       pool:
