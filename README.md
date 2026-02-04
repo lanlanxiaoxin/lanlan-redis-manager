@@ -346,9 +346,9 @@ lanlan-redis-manager/
 
 ## 联系方式
 
-- 作者：lanlan
-- 邮箱：your-email@example.com
-- 项目地址：https://github.com/your-repo/lanlan-redis-manager
+- 作者：lanlanxiaoxin
+- 邮箱：lanlanxiaoxin@163.com
+- 项目地址：https://gitee.com/lanlanxiaoxin/lanlan-redis-manager
 
 ## 致谢
 
