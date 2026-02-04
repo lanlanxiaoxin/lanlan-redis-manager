@@ -149,6 +149,6 @@
 ---
 
 **最后更新：** 2025-01-01  
-**维护者：** lanlan  
-**项目地址：** [lanlan-redis-manager](https://github.com/your-repo/lanlan-redis-manager)
+**维护者：** lanlanxiaoxin 
+**项目地址：** [lanlan-redis-manager](https://gitee.com/lanlanxiaoxin/lanlan-redis-manager)
 
