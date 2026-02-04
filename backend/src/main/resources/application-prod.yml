@@ -4,9 +4,9 @@ spring:
     druid:
       # 人大金仓数据源
       kingbase:
-        url: jdbc:kingbase8://10.235.34.170:54321/aicjt01?schema=sinojzhc
-        username: sinojzhc
-        password: pansoft_2025
+        url: jdbc:kingbase8://127.0.0.1:54321/database?schema=schema
+        username: name
+        password: password
         driver-class-name: com.kingbase8.Driver
       initial-size: 10
       min-idle: 10
@@ -24,9 +24,9 @@ spring:
       stat-view-servlet:
         enabled: false
   redis:
-    host: 10.235.57.131
+    host: 127.0.0.1
     port: 6379
-    password: Pansoft#2025
+    password: password
     database: 0  # Redis服务器禁用了multi-db，只能使用数据库0
     timeout: 3000ms
     lettuce:
