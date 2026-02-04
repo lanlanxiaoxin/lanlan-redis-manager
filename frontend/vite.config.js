@@ -13,7 +13,6 @@ export default defineConfig({
     port: 3000,
     proxy: {
       '/api': {
-        // target: 'http://10.235.37.130/:3713',
         target: 'http://127.0.0.1:3713',
         changeOrigin: true
       }
